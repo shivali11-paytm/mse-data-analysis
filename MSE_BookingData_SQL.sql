@@ -1,0 +1,78 @@
+select
+    DATE(a.created_at) as booking_date,
+    a.created_at,
+    a.updated_at,
+    a.customer_id,
+    b.vertical_id,
+    a.id as order_id,
+    b.id as item_id,
+    b.merchant_id as mid,
+    b.status as item_status,
+    b.name,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.requestid') as search_requestid,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.travel_date') as travel_date,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.route') as route,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.agent_id') as agent_id,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.advance_purchase_day') as AP_Window,
+    b.merchant_id,
+    b.product_id,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.origin_iata') AS origin_iata,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.destination_iata') AS destination_iata,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.trip_type') AS trip_type,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.booking_type') AS booking_type,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.special_fare_type') AS special_fare_type,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.provider') AS onward_provider,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.service_operator') AS onward_service_operator,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.onward_route') AS onward_route,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.journey_departure_date') AS journey_departure_date,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.onward_airline_code') AS onward_airline_code,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.onward_flight_no') AS onward_flight_no,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.tripjack_onward_bookingid') as tripjack_onward_id,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.return_provider') AS return_provider,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.return_service_operator') AS return_service_operator,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.return_route') AS return_route,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.journey_return_date') AS journey_return_date,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.return_airline_code') AS return_airline_code,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.return_flight_no') AS return_flight_no,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.tripjack_return_bookingid') as tripjack_return_id,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.item_type') AS cabin_class,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.fare_class') AS fare_class,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.fare_desc') AS fare_desc,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.hand_baggage_fare') AS hand_baggage_fare,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.selectedFareType') AS selectedFareType,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.fare_name') AS fare_name,
+    JSON_EXTRACT(c.meta_data, '$.markdown_details_onward') AS markdown_details_onward,
+    JSON_EXTRACT(c.meta_data, '$.markdown_details_return') AS markdown_details_return,
+    JSON_EXTRACT(c.meta_data, '$.old_fare') AS old_fare,
+    JSON_EXTRACT(c.meta_data, '$.new_fare') AS new_fare,
+    JSON_EXTRACT(c.meta_data, '$.basic') AS base_fare,
+    JSON_EXTRACT(c.meta_data, '$.otherTaxes') AS otherTaxes,
+    JSON_EXTRACT(c.meta_data, '$.airfare') AS total_airfare,
+    b.discount/1000 as discount,
+    b.conv_fee/1000 as convenience_fee,
+    JSON_EXTRACT(c.meta_data, '$.total_base_of_all_items') AS total_base_fare_of_all_items,
+    JSON_EXTRACT(c.meta_data, '$.total_tax_of_all_items') AS total_tax_of_all_items,
+    JSON_EXTRACT(c.meta_data, '$.total_price_of_all_items') AS total_airfare_of_all_items,
+    JSON_EXTRACT(c.meta_data, '$.total_discount_deducted') AS total_discount_deducted_of_all_items,
+    JSON_EXTRACT(c.meta_data, '$.convenience_fee_of_all_items') AS total_conv_fee_of_all_items,
+    JSON_EXTRACT(c.meta_data, '$.cost_price') AS cost_price,
+    b.selling_price/1000 as selling_price,
+    a.channel_id,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.client') AS client,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.platform') as platform,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.cohort') as cohort,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.user_type') as user_type,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.product_flow') as product_flow,
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.source') as source
+  from marketplace.sales_order_snapshot_v3 as a
+  inner join marketplace.sales_order_item_snapshot_v3 as b on a.id = b.order_id
+  inner join marketplace.sales_order_metadata_snapshot_v3 as c on b.id = c.order_item_id
+  inner join marketplace.sales_order_payment_snapshot_v3 as d on a.id = d.order_id
+  where
+    a.dl_last_updated >= DATE '2025-12-29' and
+    b.dl_last_updated >= DATE '2025-12-29' and
+    c.dl_last_updated >= DATE '2025-12-29' and
+    d.dl_last_updated >= DATE '2025-12-29' and
+    JSON_EXTRACT_SCALAR(c.meta_data, '$.type') = 'flights' and
+    d.kind = 1
+order by a.created_at desc

@@ -1,0 +1,70 @@
+{
+  "IX-1040": {
+    "origin": "DEL",
+    "originCity": "Delhi",
+    "destination": "LKO",
+    "destinationCity": "Lucknow",
+    "bookingClass": "E",
+    "airline": "Air India Express",
+    "airlineCode": "IX",
+    "price": [
+      {
+        "provider": "PaytmFlights",
+        "partner": "tripjack",
+        "base_fare": 2512,
+        "total_tax": 715,
+        "display_price": 3227,
+        "fare_sub_type": "REGULAR",
+        "fare_product": "regular",
+        "onward_partner": "tripjack",
+        "return_partner": "tripjack",
+        "flightid": "FL001",
+        "priceid": "PR001",
+        "solutionId": "SOL001"
+      },
+      {
+        "provider": "PaytmFlights",
+        "partner": "tripjack",
+        "base_fare": 2301,
+        "total_tax": 700,
+        "display_price": 3001,
+        "fare_sub_type": "DISCOUNT",
+        "fare_product": "discount",
+        "onward_partner": "tripjack",
+        "return_partner": "tripjack",
+        "flightid": "FL002",
+        "priceid": "PR002",
+        "solutionId": "SOL002"
+      },
+      {
+        "provider": "PaytmFlights",
+        "partner": "navitaire_airasia",
+        "base_fare": 2512,
+        "total_tax": 697,
+        "display_price": 3209,
+        "fare_sub_type": "REGULAR",
+        "fare_product": "regular",
+        "onward_partner": "navitaire_airasia",
+        "return_partner": "navitaire_airasia",
+        "flightid": "FL003",
+        "priceid": "PR003",
+        "solutionId": "SOL003"
+      },
+      {
+        "provider": "PaytmFlights",
+        "partner": "navitaire_airasia",
+        "base_fare": 2328,
+        "total_tax": 689,
+        "display_price": 3015,
+        "fare_sub_type": "DISCOUNT",
+        "fare_product": "discount",
+        "onward_partner": "navitaire_airasia",
+        "return_partner": "navitaire_airasia",
+        "flightid": "FL004",
+        "priceid": "PR004",
+        "solutionId": "SOL004"
+      }
+    ]
+  }
+}
+
